@@ -1,0 +1,39 @@
+services:
+  app-db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: "Builong#2005"
+      MYSQL_DATABASE: "homeworkDocker"
+      MYSQL_USER: "admin"
+      MYSQL_PASSWORD: "admin123"
+    ports:
+      - "13306:3306"
+    volumes:
+      - ./database:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    ports:
+      - "3009:3000"
+    environment:
+      DB_HOST: app-db
+      DB_PORT: 3306
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_NAME: homeworkDocker
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - app-db
+      - app-redis
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  app-redis:
+    image: redis:8.0-rc1
