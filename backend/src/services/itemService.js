@@ -1,17 +1,24 @@
-import prisma from '../prisma/client.js';
-
-export const getAllItems = async () => {
+const prisma = require("../prisma/client.js");
+exports.getAllItems = async () => {
   return await prisma.item.findMany({
     orderBy: {
-      createdAt: 'desc'
-    }
+      createdAt: "desc",
+    },
   });
 };
 
-export const createItem = async (name) => {
+exports.createItem = async (name) => {
   return await prisma.item.create({
     data: {
-      name
-    }
+      name,
+    },
+  });
+};
+
+exports.getItemById = async (id) => {
+  return await prisma.item.findUnique({
+    where: {
+      id: parseInt(id),
+    },
   });
 };

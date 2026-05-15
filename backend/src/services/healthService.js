@@ -1,6 +1,6 @@
-import prisma from '../prisma/client.js';
+const prisma = require('../prisma/client.js');
 
-export const checkDbConnection = async () => {
+exports.checkDbConnection = async () => {
   try {
     await prisma.$queryRaw`SELECT 1`;
     return true;

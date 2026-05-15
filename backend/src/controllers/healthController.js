@@ -1,10 +1,10 @@
-import * as healthService from '../services/healthService.js';
+const healthService = require('../services/healthService.js');
 
-export const getRoot = (req, res) => {
+exports.getRoot = (req, res) => {
   res.json({ message: 'Backend is running' });
 };
 
-export const getHealth = async (req, res) => {
+exports.getHealth = async (req, res) => {
   try {
     const isDbConnected = await healthService.checkDbConnection();
     if (isDbConnected) {

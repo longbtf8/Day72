@@ -1,4 +1,4 @@
-import * as mariadb from 'mariadb';
+const mariadb = require('mariadb');
 
 async function test() {
   let pool;

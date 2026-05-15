@@ -1,9 +1,10 @@
-import express from 'express';
-import dotenv from 'dotenv';
-import cors from 'cors';
-import routes from './routes/index.js';
 
+const dotenv = require('dotenv');
 dotenv.config();
+const express = require('express');
+const cors = require('cors');
+const routes = require('./routes/index.js');
+
 
 const app = express();
 const port = process.env.PORT || 3000;

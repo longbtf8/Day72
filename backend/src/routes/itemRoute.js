@@ -1,9 +1,11 @@
-import express from 'express';
-import * as itemController from '../controllers/itemController.js';
+const express = require('express');
+const itemController = require('../controllers/itemController.js');
+const authMiddleware = require('../middlewares/authMiddleware.js');
 
 const router = express.Router();
 
 router.get('/', itemController.getItems);
-router.post('/', itemController.createItem);
+router.get('/:id', itemController.getItem);
+router.post('/', authMiddleware, itemController.createItem);
 
-export default router;
+module.exports = router;
